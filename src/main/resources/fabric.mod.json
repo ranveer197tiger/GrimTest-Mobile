@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "grimtest",
+  "version": "${version}",
+  "name": "GrimTest Mobile",
+  "description": "PvP client and GrimAC testing suite. Combat modules run only in singleplayer or where cheats are permitted.",
+  "authors": ["ranveer197tiger"],
+  "license": "MIT",
+  "icon": "assets/grimtest/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["com.grimtest.mobile.client.GrimTestClient"] },
+  "mixins": [{ "config": "grimtest.client.mixins.json", "environment": "client" }],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
