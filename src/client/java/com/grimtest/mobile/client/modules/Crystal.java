@@ -174,7 +174,7 @@ final class Crystal {
                 disengage();
                 return;
             }
-            Game.setTarget(target);
+            com.grimtest.mobile.client.GrimTestClient.setTarget(target);
             boolean acted = breakCrystalNear(target) || placeCrystalNear(target) || placeObsidian();
             idle = acted ? 0 : idle + 1;
             if (acted) cooldown = delay.asInt();
