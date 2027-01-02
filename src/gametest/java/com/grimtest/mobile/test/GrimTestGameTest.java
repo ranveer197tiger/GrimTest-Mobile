@@ -12,7 +12,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -124,7 +124,7 @@ public final class GrimTestGameTest implements FabricClientGameTest {
     private float huskHealth() {
         return context.computeOnClient(mc -> {
             for (var e : mc.level.entitiesForRendering()) {
-                if (e instanceof Husk h) return h.isAlive() ? h.getHealth() : 0f;
+                if (e.getType() == EntityType.HUSK && e instanceof LivingEntity h) return h.isAlive() ? h.getHealth() : 0f;
             }
             return 0f;
         });
@@ -631,7 +631,7 @@ public final class GrimTestGameTest implements FabricClientGameTest {
             }
             aim(0, 5);
             context.runOnClient(mc -> GrimTestClient.setTarget(mc.level.getEntitiesOfClass(LivingEntity.class,
-                    mc.player.getBoundingBox().inflate(10), e -> e instanceof Husk).get(0)));
+                    mc.player.getBoundingBox().inflate(10), e -> e.getType() == EntityType.HUSK).get(0)));
             context.waitTicks(50);
             context.takeScreenshot("world-visuals");
         });
