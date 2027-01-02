@@ -180,14 +180,24 @@ public final class GrimTestClient implements ClientModInitializer {
         if (mc.player == null || mc.options.hideGui || mc.screen instanceof ClickGui) return;
         int y = 4;
         boolean locked = false;
+        int limit = mc.getWindow().getGuiScaledHeight() / 2;
+        int hidden = 0;
         for (Module m : registry.all()) {
             if (!m.isEnabled()) continue;
             if (!registry.active(m)) {
                 locked = true;
                 continue;
             }
+            if (y >= limit) {
+                hidden++;
+                continue;
+            }
             String line = m instanceof Listeners.Hud hud ? hud.hudLine() : null;
             g.drawString(mc.font, line == null ? m.name : m.name + ": " + line, 4, y, 0xFFC9A6FF);
+            y += 10;
+        }
+        if (hidden > 0) {
+            g.drawString(mc.font, "+" + hidden + " more", 4, y, 0xFF9D8FBA);
             y += 10;
         }
         if (locked) {

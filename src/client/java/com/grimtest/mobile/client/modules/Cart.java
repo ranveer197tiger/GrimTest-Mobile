@@ -38,7 +38,11 @@ final class Cart {
 
     abstract static class CartBase extends ClientModule {
         CartBase(String id, String name, String description) {
-            super(id, name, Category.COMBAT, description);
+            this(id, name, Category.COMBAT, description);
+        }
+
+        CartBase(String id, String name, Category category, String description) {
+            super(id, name, category, description);
             testEnvironmentOnly();
         }
 
@@ -172,7 +176,7 @@ final class Cart {
         private int cooldown;
 
         CartRefill() {
-            super("cart_refill", "Cart Refill", "Keeps carts and rails in the hotbar");
+            super("cart_refill", "Cart Refill", Category.UTILITY, "Keeps carts and rails in the hotbar");
         }
 
         @Override

@@ -4,5 +4,8 @@
   "version": "1.0.0",
   "name": "GrimTest game tests",
   "environment": "client",
-  "entrypoints": { "fabric-client-gametest": ["com.grimtest.mobile.test.GrimTestGameTest"] }
+  "entrypoints": {
+    "fabric-client-gametest": ["com.grimtest.mobile.test.GrimTestGameTest"],
+    "client": ["com.grimtest.mobile.test.ServerScenarioRunner"]
+  }
 }

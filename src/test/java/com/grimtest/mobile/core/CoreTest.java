@@ -197,7 +197,7 @@ public class CoreTest {
         assertEquals(0, CombatMath.afterDefences(51, 0, 0, 0, 5), 1e-9);
         PacketStats p = new PacketStats();
         p.inbound(1000);
-        p.inbound(1700);
+        p.inbound(2800);
         assertEquals(1, p.drain().stalls());
         assertEquals(0, p.drain().inbound());
     }

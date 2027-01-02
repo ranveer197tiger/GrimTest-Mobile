@@ -77,3 +77,15 @@ jar {
 loom.runs.matching { it.name == "clientGameTest" }.configureEach {
     vmArg "-Dfabric.client.gametest.disableNetworkSynchronizer=true"
 }
+
+// A normal, real time client that joins the Paper test server started by ci-server-test.sh.
+loom.runs {
+    grimServerTest {
+        client()
+        source sourceSets.gametest
+        runDir "build/run/serverTest"
+        programArgs "--username", "GrimTester"
+        vmArg "-Dgrimtest.server=127.0.0.1:25565"
+        vmArg "-Dgrimtest.console=${rootDir}/server/console.txt"
+    }
+}

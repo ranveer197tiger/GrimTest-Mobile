@@ -12,7 +12,7 @@ public final class PacketStats {
         if (lastIn != 0) {
             long gap = nowMs - lastIn;
             maxGap = Math.max(maxGap, gap);
-            if (gap > 500) stalls++;
+            if (gap > 1500) stalls++;
         }
         lastIn = nowMs;
         in++;

@@ -45,17 +45,24 @@ jobs:
           cp paper-plugin/build/libs/*.jar out/ 2>/dev/null || true
           gh release create "build-${GITHUB_RUN_NUMBER}" out/*.jar --title "GrimTest Mobile build ${GITHUB_RUN_NUMBER}" --notes "Built from ${GITHUB_SHA}"
           echo "release build-${GITHUB_RUN_NUMBER}" >> ci/status.log
+      - name: Test against a real Paper server running GrimAC
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          bash ci-server-test.sh 2>&1 | tee ci/server.log
+          echo "server test finished" >> ci/status.log
       - name: Publish logs to the ci-logs branch
         if: always()
         run: |
-          mkdir -p /tmp/ci && cp ci/*.log /tmp/ci/
+          mkdir -p /tmp/ci && cp ci/*.log /tmp/ci/; cp ci/report.txt /tmp/ci/ 2>/dev/null || true
           git config user.name ci
           git config user.email ci@users.noreply.github.com
           git checkout -q --orphan ci-logs
           git rm -rfq --cached .
-          cp /tmp/ci/*.log .
+          cp /tmp/ci/* .
           git add -f status.log
-          for f in build.log plugin.log gametest.log; do [ -f "$f" ] && git add -f "$f"; done
+          for f in build.log plugin.log gametest.log server.log paper.log report.txt; do [ -f "$f" ] && git add -f "$f"; done
           shots=$(find "$GITHUB_WORKSPACE/build" -path '*screenshots*' -name '*.png' 2>/dev/null)
           for s in $shots; do cp "$s" . && git add -f "$(basename "$s")"; done
           git commit -qm "logs for ${GITHUB_SHA}"

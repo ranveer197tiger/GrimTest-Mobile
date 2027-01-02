@@ -38,7 +38,11 @@ final class Uhc {
 
     abstract static class Base extends ClientModule {
         Base(String id, String name, String description) {
-            super(id, name, Category.PLAYER, description);
+            this(id, name, Category.PLAYER, description);
+        }
+
+        Base(String id, String name, Category category, String description) {
+            super(id, name, category, description);
             testEnvironmentOnly();
         }
 
@@ -97,7 +101,7 @@ final class Uhc {
         private int waiting;
 
         PotionRefill() {
-            super("potion_refill", "Potion Refill", "Fills empty hotbar slots with healing splashes");
+            super("potion_refill", "Potion Refill", Category.UTILITY, "Fills empty hotbar slots with healing splashes");
         }
 
         @Override
@@ -222,7 +226,7 @@ final class Uhc {
         private final Setting.Num delay = num("delay", "Delay (ticks)", 1, 0, 4, 1);
 
         FastXp() {
-            super("fast_xp", "Fast XP", "Throws held XP bottles faster");
+            super("fast_xp", "Fast XP", Category.UTILITY, "Throws held XP bottles faster");
         }
 
         @Override
