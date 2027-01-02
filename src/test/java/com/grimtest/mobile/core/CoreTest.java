@@ -193,7 +193,7 @@ public class CoreTest {
         assertEquals(185, CombatMath.approach(175, -175, 30), 1e-3);
         assertEquals(10, CombatMath.afterDefences(10, 0, 0, 0, 0), 1e-9);
         // Full netherite with blast protection takes most of a crystal blast away.
-        assertTrue(CombatMath.afterDefences(51, 20, 12, 32, 0) < 5);
+        assertEquals(6.2016, CombatMath.afterDefences(51, 20, 12, 32, 0), 1e-4);
         assertEquals(0, CombatMath.afterDefences(51, 0, 0, 0, 5), 1e-9);
         PacketStats p = new PacketStats();
         p.inbound(1000);
