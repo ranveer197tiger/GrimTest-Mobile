@@ -1,0 +1,34 @@
+GrimTest Mobile report
+======================
+PASSED: 2
+FAILED: 1
+INCONCLUSIVE: 0
+NOT_EXECUTED: 1
+
+2027-01-02T13:03:01.053Z  Reach probe (expect flag)
+  result: PASSED - GrimAC flagged the invalid action
+  executed: true, server confirmed: true, violation observed: true
+  flag: Reach vl=0.0 4.69930 blocks, type=husk
+  flag: Post vl=0.0 interact entity v1.21.11
+  distance: 4.70
+  server saw: 1 swings, 0 moves
+
+2027-01-02T13:03:10.144Z  Legit hit (expect clean)
+  result: FAILED - Legitimate action was flagged (possible false positive)
+  executed: true, server confirmed: true, violation observed: true
+  flag: Post vl=1.0 interact entity v1.21.11
+  distance: 2.50
+  server saw: 1 swings, 1 moves
+
+2027-01-02T13:03:18.888Z  Ground spoof probe (expect flag)
+  result: NOT_EXECUTED - The test action was not performed
+  executed: false, server confirmed: false, violation observed: true
+  flag: GroundSpoof vl=0.0 claimed false
+  flag: Simulation vl=0.0 .420000
+  server saw: 0 swings, 0 moves
+
+2027-01-02T13:03:28.706Z  Walk 10s (expect clean)
+  result: PASSED - Action confirmed, detection proven, no violation
+  executed: true, server confirmed: true, violation observed: false
+  blocks walked: 43
+  server saw: 0 swings, 201 moves

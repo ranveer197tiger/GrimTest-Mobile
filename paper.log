@@ -1,0 +1,173 @@
+Downloading mojang_1.21.11.jar
+Applying patches
+Starting org.bukkit.craftbukkit.Main
+2027-01-02T13:02:11.677358297Z ServerMain WARN Advanced terminal features are not available in this environment
+[13:02:11 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 7.0.0-1018-aws (amd64)
+[13:02:11 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
+[13:02:12 INFO]: [PluginInitializerManager] Initializing plugins...
+[13:02:12 INFO]: [ReobfServer] Remapping server...
+[13:02:17 INFO]: [ReobfServer] Done remapping server in 4458ms.
+[13:02:17 INFO]: [PluginRemapper] Remapping plugin 'plugins/grimtest-bridge-1.0.0.jar'...
+[13:02:17 INFO]: [PluginRemapper] Done remapping plugin 'plugins/grimtest-bridge-1.0.0.jar' in 74ms.
+[13:02:17 INFO]: [PluginInitializerManager] Initialized 2 plugins
+[13:02:17 INFO]: [PluginInitializerManager] Bukkit plugins (2):
+ - GrimAC (2.3.76-1f3a31f), GrimTestBridge (1.0.0)
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/home/runner/work/GrimTest-Mobile/GrimTest-Mobile/server/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[13:02:20 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[13:02:20 INFO]: Found new data pack file/bukkit, loading it automatically
+[13:02:20 INFO]: Found new data pack paper, loading it automatically
+[13:02:21 INFO]: No existing world data, creating new world
+[13:02:21 ERROR]: No key layers in MapLike[{}]
+[13:02:21 INFO]: Loaded 1470 recipes
+[13:02:21 INFO]: Loaded 1584 advancements
+[13:02:21 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[13:02:22 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 248.5ms
+[13:02:22 INFO]: Starting minecraft server version 1.21.11
+[13:02:22 INFO]: Loading properties
+[13:02:22 INFO]: This server is running Paper version 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[13:02:22 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[13:02:22 INFO]: Using 4 threads for Netty based IO
+[13:02:22 INFO]: Server Ping Player Sample Count: 12
+[13:02:22 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[13:02:23 INFO]: Default game type: SURVIVAL
+[13:02:23 INFO]: Generating keypair
+[13:02:23 INFO]: Starting Minecraft server on *:25565
+[13:02:23 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[13:02:23 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[13:02:23 INFO]: [GrimAC] Loading server plugin GrimAC v2.3.76-1f3a31f
+[13:02:23 INFO]: [GrimAC] Loading PacketEvents...
+[13:02:24 INFO]: [packetevents] Loading packetevents...
+[13:02:25 INFO]: [packetevents] Loading block mappings for V_26_4/24...
+[13:02:25 INFO]: [packetevents] Finished loading block mappings for V_26_4/24 in 292.632428ms
+[13:02:25 INFO]: [packetevents] Loaded packetevents v2.15.2+15c3cc2-SNAPSHOT for GrimAC
+[13:02:25 INFO]: [packetevents] Loading block mappings for V_1_21_9/20...
+[13:02:25 INFO]: [GrimTestBridge] Loading server plugin GrimTestBridge v1.0.0
+[13:02:25 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:02:25 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[13:02:25 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:02:25 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:02:25 INFO]: Preparing level "world"
+[13:02:25 ERROR]: No key layers in MapLike[{}]
+[13:02:26 INFO]: [packetevents] Finished loading block mappings for V_1_21_9/20 in 195.389927ms
+[13:02:26 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] NUMA enable flag is not set; however there is NUMA interaction support for this OS.
+[13:02:26 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] Detected 1 NUMA nodes.
+[13:02:26 INFO]: Selecting spawn point for world 'minecraft:overworld'...
+[13:02:26 ERROR]: No key layers in MapLike[{}]
+[13:02:26 INFO]: Selecting spawn point for world 'minecraft:the_nether'...
+[13:02:27 ERROR]: No key layers in MapLike[{}]
+[13:02:27 INFO]: Selecting spawn point for world 'minecraft:the_end'...
+[13:02:27 INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
+[13:02:27 INFO]: Preparing spawn area: 100%
+[13:02:27 INFO]: Prepared spawn area in 1320 ms
+[13:02:27 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+[13:02:27 INFO]: Preparing spawn area: 100%
+[13:02:27 INFO]: Prepared spawn area in 1032 ms
+[13:02:27 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+[13:02:27 INFO]: Preparing spawn area: 100%
+[13:02:27 INFO]: Prepared spawn area in 242 ms
+[13:02:27 INFO]: Done preparing level "world" (1.471s)
+[13:02:27 INFO]: [GrimAC] Enabling GrimAC v2.3.76-1f3a31f
+[13:02:27 INFO]: [GrimAC] Registering packets...
+[13:02:27 INFO]: [GrimAC] Registering tick schedulers...
+[13:02:27 INFO]: [grim-datastore] [grim-datastore] SQLite engine 3.49.1 — using modern dialect
+[13:02:27 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_players (players): 0 migration(s)
+[13:02:27 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_violations (violations): 0 migration(s)
+[13:02:27 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_checks (checks): 0 migration(s)
+[13:02:27 INFO]: [grim-datastore] [v2-bootstrap] grim:verbose_schemas (verbose_schemas): 0 migration(s)
+[13:02:27 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_sessions (sessions): 0 migration(s)
+[13:02:27 INFO]: [grim-datastore] [v2-bootstrap] grim:grim_settings (settings): 0 migration(s)
+[13:02:28 INFO]: [grim-datastore] [v2-bootstrap] grim:server_startups (server_startups): 0 migration(s)
+[13:02:28 INFO]: [grim-datastore] [grim-datastore] storage initialized: 1 backend(s), 7 route(s) installed
+[13:02:28 INFO]: [grim-datastore] [grim-datastore] storage startup claimed: serverName='ChangeMe' instanceId=2af4edd8-cb14-4437-873e-0ec45e50a8f3 startupId=5474f739-69b9-4913-8fd7-183cad81adb3 fence=87a3f4ca-a0e2-4915-a751-a95426fd1c2f.
+[13:02:28 INFO]: [grim-datastore] [grim-datastore] History retention is configured but disabled; set database.retention.enabled: true to delete sessions older than 90 days and violations older than 365 days
+[13:02:28 INFO]: [GrimTestBridge] Enabling GrimTestBridge v1.0.0
+[13:02:28 INFO]: [GrimTestBridge] GrimAC violation hook: api
+[13:02:28 INFO]: [spark] Starting background profiler...
+[13:02:28 INFO]: Running delayed init tasks
+[13:02:28 INFO]: Grim Version: 2.3.76-1f3a31f
+[13:02:28 INFO]: Done (17.259s)! For help, type "help"
+[13:02:28 INFO]: *************************************************************************************
+[13:02:28 INFO]: This is the first time you're starting this server.
+[13:02:28 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
+[13:02:28 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
+[13:02:28 INFO]: *************************************************************************************
+[13:02:29 WARN]: *************************************************************************************
+[13:02:29 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[13:02:29 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[13:02:29 WARN]: It is recommended that you update as soon as possible
+[13:02:29 WARN]: https://papermc.io/downloads/paper
+[13:02:29 WARN]: *************************************************************************************
+[13:02:29 INFO]: You are using the latest version of GrimAC
+[13:02:44 INFO]: UUID of player GrimTester is 31ce9b2c-c70e-3216-8fa7-3e3ef83ae084
+[13:02:47 INFO]: GrimTester joined the game
+[13:02:47 INFO]: GrimTester[/127.0.0.1:33488] logged in with entity id 1 at ([world]8.5, -60.0, 5.5)
+[13:02:47 INFO]: Successfully filled 1173 block(s)
+[13:02:47 INFO]: [GrimTestBridge] flag GrimTester Timer vl=0.0
+[13:02:47 INFO]: [GrimTestBridge] flag GrimTester TimerLimit vl=0.0
+[13:02:47 INFO]: [GrimTestBridge] flag GrimTester Timer vl=1.0
+[13:02:48 INFO]: [GrimTestBridge] flag GrimTester Timer vl=2.0
+[13:02:56 INFO]: No entity was found
+[13:02:56 INFO]: Teleported GrimTester to 0.500000, -60.000000, 0.500000
+[13:02:56 INFO]: Summoned new Husk
+[13:03:01 INFO]: Grim » GrimTester failed Reach (x1) 4.69930 blocks, type=husk
+[13:03:01 INFO]: [GrimTestBridge] flag GrimTester Reach vl=0.0
+[13:03:01 INFO]: [GrimTestBridge] flag GrimTester Post vl=0.0
+[13:03:04 INFO]: [GrimTestBridge] test 47e8602b by GrimTester: swings=1 moves=0
+[13:03:05 INFO]: Killed Husk
+[13:03:05 INFO]: Teleported GrimTester to 0.500000, -60.000000, 0.500000
+[13:03:05 INFO]: Summoned new Husk
+[13:03:10 INFO]: [GrimTestBridge] flag GrimTester Post vl=1.0
+[13:03:13 INFO]: [GrimTestBridge] test 7d8e0d05 by GrimTester: swings=1 moves=1
+[13:03:14 INFO]: GrimTester has made the advancement [Monster Hunter]
+[13:03:14 INFO]: Killed Husk
+[13:03:14 INFO]: Teleported GrimTester to 0.500000, -60.000000, 0.500000
+[13:03:19 INFO]: [GrimTestBridge] flag GrimTester GroundSpoof vl=0.0
+[13:03:19 INFO]: [GrimTestBridge] flag GrimTester Simulation vl=0.0
+[13:03:22 INFO]: [GrimTestBridge] test 1b91fb5c by GrimTester: swings=0 moves=0
+[13:03:24 INFO]: No entity was found
+[13:03:24 INFO]: Teleported GrimTester to 0.500000, -60.000000, 0.500000
+[13:03:38 INFO]: [GrimTestBridge] test 2ba3b451 by GrimTester: swings=0 moves=201
+[13:03:40 INFO]: No entity was found
+[13:03:40 INFO]: Teleported GrimTester to 0.500000, -60.000000, 0.500000
+[13:04:11 INFO]: GrimTester was slain by Slime
+[13:04:31 INFO]: GrimTester lost connection: Disconnected
+[13:04:31 INFO]: GrimTester left the game
+[13:04:34 INFO]: Stopping the server
+[13:04:34 INFO]: Stopping server
+[13:04:34 INFO]: [GrimTestBridge] Disabling GrimTestBridge v1.0.0
+[13:04:34 INFO]: [GrimAC] Disabling GrimAC v2.3.76-1f3a31f
+[13:04:34 INFO]: [GrimAC] Terminating PacketEvents...
+[13:04:34 INFO]: Saving players
+[13:04:34 INFO]: Saving worlds
+[13:04:34 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:04:34 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+[13:04:34 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+[13:04:34 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+[13:04:34 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world' in 0.00s
+[13:04:34 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
+[13:04:34 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
+[13:04:34 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+[13:04:34 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+[13:04:34 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+[13:04:34 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+[13:04:34 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_nether' in 0.00s
+[13:04:34 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
+[13:04:34 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
+[13:04:34 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+[13:04:34 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+[13:04:34 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+[13:04:34 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+[13:04:34 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_the_end' in 0.00s
+[13:04:34 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
+[13:04:34 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
+[13:04:34 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[13:04:34 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:04:34 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:04:34 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:04:34 INFO]: Waiting for all RegionFile I/O tasks to complete...
+[13:04:34 INFO]: All RegionFile I/O tasks to complete
+[13:04:34 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[13:04:34 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
