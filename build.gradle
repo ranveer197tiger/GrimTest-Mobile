@@ -71,3 +71,9 @@ java {
 jar {
     from("LICENSE")
 }
+
+// The test framework's packet synchroniser misfires now and then when packets are observed at
+// connection level (the stability monitor does), so it is switched off for game tests.
+loom.runs.matching { it.name == "clientGameTest" }.configureEach {
+    vmArg "-Dfabric.client.gametest.disableNetworkSynchronizer=true"
+}
