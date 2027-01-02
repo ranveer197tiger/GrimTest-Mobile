@@ -28,6 +28,12 @@ jobs:
           set -o pipefail
           ./gradlew -p paper-plugin build --stacktrace 2>&1 | tee ci/plugin.log
           echo "plugin build ok" >> ci/status.log
+      - name: Launch Minecraft and test the mod
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          xvfb-run -a ./gradlew runClientGameTest --stacktrace 2>&1 | tee ci/gametest.log
+          echo "game test ok" >> ci/status.log
       - name: Publish release
         if: success()
         env:
@@ -49,6 +55,8 @@ jobs:
           git rm -rfq --cached .
           cp /tmp/ci/*.log .
           git add -f status.log
-          for f in build.log plugin.log; do [ -f "$f" ] && git add -f "$f"; done
+          for f in build.log plugin.log gametest.log; do [ -f "$f" ] && git add -f "$f"; done
+          shots=$(find "$GITHUB_WORKSPACE/build" -path '*screenshots*' -name '*.png' 2>/dev/null)
+          for s in $shots; do cp "$s" . && git add -f "$(basename "$s")"; done
           git commit -qm "logs for ${GITHUB_SHA}"
           git push -fq origin ci-logs

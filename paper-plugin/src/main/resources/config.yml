@@ -1,0 +1,3 @@
+# false: only players with the grimtest.use permission are authorised (recommended).
+# true: every player running GrimTest Mobile is authorised. Use only on servers that openly allow cheating.
+authorize-everyone: false

@@ -1,0 +1,13 @@
+name: GrimTestBridge
+version: '1.0.0'
+main: com.grimtest.bridge.GrimTestBridge
+api-version: '1.21'
+description: Server side of GrimTest Mobile. Reports GrimAC flags to testers who have permission.
+softdepend: [GrimAC]
+permissions:
+  grimtest.use:
+    description: May use GrimTest Mobile's test and combat modules on this server
+    default: op
+commands:
+  grimtestbridge:
+    description: Console hook for GrimAC punishments.yml (flag <player> <check> <vl> [details])

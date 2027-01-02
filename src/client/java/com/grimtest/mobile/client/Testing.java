@@ -103,8 +103,15 @@ public final class Testing {
                     lastViolation = "GrimAC flag: " + v.check() + " vl " + v.level();
                     lastViolationAt = v.time();
                 }
-                case "observed" -> session.observed(o.get("id").getAsString(),
-                        o.get("action").getAsBoolean(), o.get("exempt").getAsBoolean());
+                case "observed" -> {
+                    TestRecord r = session.running();
+                    if (r == null) return;
+                    // Movement tests need the server to have seen movement; attack tests need a swing.
+                    boolean movement = r.scenario.equals(Scenario.WALK.title) || r.scenario.equals(Scenario.GROUND_PROBE.title);
+                    r.observations.put("server saw", o.get("swings").getAsInt() + " swings, " + o.get("moves").getAsInt() + " moves");
+                    session.observed(o.get("id").getAsString(), o.get(movement ? "moves" : "swings").getAsInt() > 0,
+                            o.get("exempt").getAsBoolean());
+                }
                 default -> GrimTestClient.LOG.warn("Unknown bridge message");
             }
         } catch (RuntimeException e) {
