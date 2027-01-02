@@ -22,7 +22,9 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /** End crystal and respawn anchor modules. */
 final class Crystal {
@@ -55,7 +57,7 @@ final class Crystal {
 
         protected boolean safe(Vec3 center) {
             double self = Game.explosionDamage(mc.player, center, 6);
-            return self <= maxSelf.val() && self < mc.player.getHealth() + mc.player.getAbsorptionAmount();
+            return self <= maxSelf.val() && self < mc.player.getHealth() + mc.player.getAbsorptionAmount() - 1;
         }
 
         protected boolean breakCrystalNear(LivingEntity target) {
@@ -184,7 +186,8 @@ final class Crystal {
             if (Game.hotbar(Items2.of(Items.OBSIDIAN)) < 0) return false;
             BlockPos feet = target.blockPosition();
             for (Direction d : Direction.Plane.HORIZONTAL) {
-                BlockPos base = feet.relative(d).below();
+                BlockPos floor = feet.relative(d).below();
+                BlockPos base = Game.replaceable(floor) ? floor : floor.above();
                 Vec3 center = Vec3.atBottomCenterOf(base.above());
                 if (!Game.replaceable(base) || !mc.level.getBlockState(base.above()).isAir() || !Game.inReach(base)) continue;
                 if (Game.explosionDamage(target, center, 6) < minDamage.val() || !safe(center)) continue;
@@ -263,10 +266,17 @@ final class Crystal {
         }
 
         private boolean interact(BlockPos pos) {
-            Game.look(Vec3.atCenterOf(pos));
-            BlockHitResult ray = mc.level.clip(new ClipContext(mc.player.getEyePosition(), Vec3.atCenterOf(pos),
-                    ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
-            return ray.getBlockPos().equals(pos) && Game.useOn(pos, ray.getDirection());
+            Vec3 middle = Vec3.atCenterOf(pos);
+            Vec3 away = middle.subtract(mc.player.getEyePosition()).multiply(1, 0, 1).normalize().scale(0.4);
+            for (Vec3 point : new Vec3[]{middle, middle.add(0, 0.49, 0), middle.add(away.x, 0.49, away.z)}) {
+                BlockHitResult ray = mc.level.clip(new ClipContext(mc.player.getEyePosition(), point,
+                        ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+                if (ray.getType() == HitResult.Type.BLOCK && ray.getBlockPos().equals(pos)) {
+                    Game.look(point);
+                    return Game.useOn(pos, ray.getDirection());
+                }
+            }
+            return false;
         }
 
         private boolean placeShield(BlockPos anchor) {
@@ -305,6 +315,9 @@ final class Crystal {
         private final Setting.Bool players = bool("players", "Watch players", true);
         private final Setting.Bool mobs = bool("mobs", "Watch mobs", false);
 
+        private final Map<Integer, Integer> webbedUntil = new HashMap<>();
+        private int now;
+
         AutoDrain() {
             super("auto_drain", "Auto Drain", Category.CRYSTAL, "Steals the water a webbed opponent places");
             testEnvironmentOnly();
@@ -312,10 +325,15 @@ final class Crystal {
 
         @Override
         protected void tick() {
+            now++;
+            List<LivingEntity> nearby = Game.targets(7, players.on(), mobs.on());
+            for (LivingEntity t : nearby) {
+                if (inWeb(t)) webbedUntil.put(t.getId(), now + 60);
+            }
             if (busy() || Game.hotbar(Items2.of(Items.BUCKET)) < 0) return;
-            for (LivingEntity t : Game.targets(7, players.on(), mobs.on())) {
+            for (LivingEntity t : nearby) {
                 BlockPos feet = t.blockPosition();
-                if (cobweb.on() && !inWeb(t)) continue;
+                if (cobweb.on() && webbedUntil.getOrDefault(t.getId(), 0) < now) continue;
                 for (BlockPos p : BlockPos.betweenClosed(feet.offset(-2, -1, -2), feet.offset(2, 2, 2))) {
                     if (mc.level.getBlockState(p).is(Blocks.WATER) && mc.level.getFluidState(p).isSource() && visible(p)) {
                         BlockPos water = p.immutable();
@@ -334,7 +352,7 @@ final class Crystal {
             for (BlockPos p : BlockPos.betweenClosed(t.blockPosition(), t.blockPosition().above())) {
                 if (mc.level.getBlockState(p).is(Blocks.COBWEB)) return true;
             }
-            // Water washes the web away, so also accept webs right next to the target.
+            // A target straddling two blocks can be caught by the web next to its feet position.
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 if (mc.level.getBlockState(t.blockPosition().relative(d)).is(Blocks.COBWEB)) return true;
             }

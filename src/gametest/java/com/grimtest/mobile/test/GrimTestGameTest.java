@@ -323,6 +323,13 @@ public final class GrimTestGameTest implements FabricClientGameTest {
         });
     }
 
+    private void blastArmour() {
+        String[][] pieces = {{"head", "helmet"}, {"chest", "chestplate"}, {"legs", "leggings"}, {"feet", "boots"}};
+        for (String[] p : pieces) {
+            give("armor." + p[0], "minecraft:netherite_" + p[1] + "[enchantments={\"minecraft:blast_protection\":4}]");
+        }
+    }
+
     private void crystal() {
         reset();
         test("auto totem refills the offhand", () -> {
@@ -337,8 +344,8 @@ public final class GrimTestGameTest implements FabricClientGameTest {
             give("hotbar.0", "minecraft:end_crystal 16");
             command("setblock " + (base.getX() + 2) + " " + (base.getY() - 1) + " " + (base.getZ() + 3) + " minecraft:obsidian");
             husk(0, 3);
+            blastArmour();
             set("auto_crystal", "mobs", true);
-            set("auto_crystal", "max_self", 40);
             context.waitTicks(10);
             enable("crystal_optimizer");
             enable("auto_crystal");
@@ -351,8 +358,8 @@ public final class GrimTestGameTest implements FabricClientGameTest {
             give("hotbar.1", "minecraft:obsidian 16");
             give("hotbar.2", "minecraft:end_crystal 32");
             husk(0, 2.2);
+            blastArmour();
             set("auto_hit_crystal", "mobs", true);
-            set("auto_hit_crystal", "max_self", 40);
             set("auto_hit_crystal", "min_damage", 1);
             aim(0, 10);
             context.waitTicks(20);
@@ -360,6 +367,7 @@ public final class GrimTestGameTest implements FabricClientGameTest {
             context.waitTicks(80);
             check(count(Items.OBSIDIAN) < 16, "no obsidian placed");
             check(count(Items.END_CRYSTAL) < 32, "no crystal placed");
+            check(huskHealth() < 10, "target health still " + huskHealth());
         });
         for (String id : new String[]{"anchor_macro", "double_anchor", "safe_anchor"}) {
             reset();
@@ -368,6 +376,9 @@ public final class GrimTestGameTest implements FabricClientGameTest {
                 give("hotbar.1", "minecraft:respawn_anchor 4");
                 give("hotbar.2", "minecraft:glowstone 8");
                 command("effect give @p minecraft:resistance 30 4");
+                // Blast proof floor, as in a crystal arena, so a second anchor has something to sit on.
+                command("fill " + (base.getX() - 6) + " " + (base.getY() - 1) + " " + (base.getZ() - 6) + " "
+                        + (base.getX() + 6) + " " + (base.getY() - 1) + " " + (base.getZ() + 6) + " minecraft:obsidian");
                 aim(0, 35);
                 context.waitTicks(10);
                 enable(id);
@@ -382,11 +393,11 @@ public final class GrimTestGameTest implements FabricClientGameTest {
         reset();
         test("auto drain steals water from a webbed target", () -> {
             give("hotbar.0", "minecraft:bucket");
-            husk(0, 2.5);
+            husk(0, 2.0);
             int x = base.getX();
             int y = base.getY();
             int z = base.getZ();
-            command("setblock " + (x + 1) + " " + y + " " + (z + 2) + " minecraft:cobweb");
+            command("setblock " + x + " " + y + " " + (z + 2) + " minecraft:cobweb");
             set("auto_drain", "mobs", true);
             aim(0, 0);
             enable("auto_drain");

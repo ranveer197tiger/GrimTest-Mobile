@@ -21,6 +21,16 @@ public final class CombatMath {
         return (impact * impact + impact) / 2 * 7 * radius + 1;
     }
 
+    /**
+     * What is left of explosion damage after armour, toughness, protection enchantments and the
+     * resistance effect. epf is protection levels plus twice the blast protection levels.
+     */
+    public static double afterDefences(double raw, double armour, double toughness, int epf, int resistance) {
+        double reduction = Math.max(armour * 0.2, Math.min(20, armour - raw / (2 + toughness / 4))) / 25;
+        double left = raw * (1 - reduction) * Math.max(0, 1 - 0.2 * resistance);
+        return left * (1 - Math.min(20, epf) / 25.0);
+    }
+
     public static float yawTo(double dx, double dz) {
         return (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90);
     }
